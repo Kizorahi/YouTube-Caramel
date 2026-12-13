@@ -2,7 +2,7 @@
 @name         YouTube Caramel
 @namespace    ytc_rb
 @author       royalblue
-@version      1.4.6
+@version      1.4.8
 @license      ISC
 @homepageURL https://userstyles.world/style/24582
 @supportURL https://t.me/glass_of_rain_water
@@ -56,6 +56,25 @@
     ytd-tabbed-page-header[remove-background-color] #tabs-container.ytd-tabbed-page-header
   ) {
     background: var(--ytc-background) !important;
+  }
+  
+  html[dark] {
+    ytd-carousel-item-renderer {
+      background: var(--ytc-background) !important;
+      #scrim { background-image: linear-gradient(270deg, color-mix(in srgb, var(--ytc-background) 0%, transparent) 0%, color-mix(in srgb, var(--ytc-background) 30%, transparent) 72%, var(--ytc-background) 98%) !important; }
+    }
+   
+    .ytLockupViewModelMetadataOnThumbnail.ytLockupViewModelCinematic .ytLockupViewModelMetadata { background: linear-gradient(to bottom,transparent 0, var(--ytc-background) 50%) !important; }
+    .ytChipsShelfViewModelGradientButton .ytChipsShelfViewModelLeftArrowContainer::after {
+      background-image: linear-gradient(to left, transparent 0%, color-mix(in srgb, var(--ytc-background) 30%, transparent) 25%, color-mix(in srgb, var(--ytc-background) 60%, transparent) 50%, color-mix(in srgb, var(--ytc-background) 90%, transparent) 75%, var(--ytc-background) 100%) !important;
+    }
+    .ytChipsShelfViewModelGradientButton .ytChipsShelfViewModelRightArrowContainer::before {
+      background-image: linear-gradient(to right, transparent 0%, color-mix(in srgb, var(--ytc-background) 30%, transparent) 25%, color-mix(in srgb, var(--ytc-background) 60%, transparent) 50%, color-mix(in srgb, var(--ytc-background) 90%, transparent) 75%, var(--ytc-background) 100%) !important;
+    }
+    .ytChipsShelfViewModelGradientButton .ytChipsShelfViewModelLeftArrow,
+    .ytChipsShelfViewModelGradientButton .ytChipsShelfViewModelRightArrow {
+      background: var(--ytc-background) !important;
+    }
   }
 
   html[dark] #title { color: var(--ytc-accent-magenta) !important; }
@@ -281,7 +300,14 @@
   ytd-carousel-item-renderer[layout-type="DEFAULT_PROMO_PANEL_RENDERER_LAYOUT_C"],
   .ytBadgeShapeThumbnailBadge, 
   .ytwCommentImageAttachmentViewModelImageContainer,
-  #emojis.ytd-commentbox, #search-panel.yt-emoji-picker-renderer {
+  #emojis.ytd-commentbox, #search-panel.yt-emoji-picker-renderer,
+  ytd-feed-nudge-renderer[rounded-container] #dismissible.ytd-feed-nudge-renderer,
+  .ytLockupViewModelCinematic,
+  .ytSpecButtonShapeNextSizeL,
+  .ytmLpLargeFeatureSectionViewModelMusicFeatureType,
+  .ytLpOfferTableViewModelLpOfferTableSectionRows *, .ytBadgeShapeStatusBadge,
+  .ytLpOfferTableViewModelLpOfferTableSectionFooterWrapper, .ytLpFaqSectionViewModelFaqContainer,
+  .ytwYoutubeLabsHeroLayers, .ytwYoutubeLabsCtaButton, .ytwYoutubeLabsCarouselCard, .ytwYoutubeLabsFooterDome {
     border-radius: 0px !important;
   }
 
@@ -307,7 +333,7 @@
       bottom: -7px;
       left: 0;
       width: 100%;
-      height: 3px;
+      height: 5px;
       background: linear-gradient(to right, var(--ytc-accent-magenta, #606060b3), var(--ytc-accent-cyan, #606060b3));
       pointer-events: none;
       z-index: 999;
