@@ -2,7 +2,7 @@
 @name         YouTube Caramel
 @namespace    ytc_rb
 @author       royalblue
-@version      1.4.8
+@version      1.5.0
 @license      ISC
 @homepageURL https://userstyles.world/style/24582
 @supportURL https://t.me/glass_of_rain_water
@@ -444,7 +444,7 @@
       background: transparent !important;
     }
   }
-  
+
   .yt-mealbar-promo-renderer { display: none !important; }
   
   #page-header-banner { padding: 0 !important; }
