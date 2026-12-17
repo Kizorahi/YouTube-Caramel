@@ -2,7 +2,7 @@
 @name         YouTube Caramel
 @namespace    ytc_rb
 @author       royalblue
-@version      1.5.0
+@version      1.5.1
 @license      ISC
 @homepageURL https://userstyles.world/style/24582
 @supportURL https://t.me/glass_of_rain_water
@@ -195,7 +195,6 @@
   #player, #ytd-player,
   #thumbnail:not(.ytd-video-description-infocards-section-renderer),
   ytd-thumbnail-overlay-bottom-panel-renderer,
-  .yt-badge-shape--thumbnail-badge,
   .ytThumbnailViewModelLarge,
   .ytSpecButtonShapeNextSizeS,
   .ytCollectionsStackCollectionStack1Large, .ytCollectionsStackCollectionStack2,
@@ -211,12 +210,12 @@
   ytd-post-renderer[rounded-container],
   ytd-thumbnail[size="large"] a.ytd-thumbnail, ytd-thumbnail[size="large"]::before,
   #home-page-skeleton .rich-thumbnail, #home-page-skeleton .rich-thumbnail::before,
-  .rich-thumbnail.ytd-ghost-grid-renderer,
-  .ytdGhostGridViewModelThumbnail,
+ 
+ 
+  .ytdGhostGridRendererRichThumbnail,
+  .ytdGhostCardThumbnail,
   .ytNotificationMultiActionRendererHost,
   #dismissed.ytd-statement-banner-renderer .ytd-statement-banner-renderer,
-  #home-page-skeleton .text-shell,
-  .text-shell.ytd-ghost-grid-renderer,
   .ytp-ce-video.ytp-ce-large-round, .ytp-modern-videowall-still-image,
   .ytp-autonav-endscreen-upnext-thumbnail, .ytp-autonav-endscreen-upnext-button.ytp-autonav-endscreen-upnext-button-rounded,
   .ytp-ce-playlist.ytp-ce-large-round,
@@ -227,7 +226,6 @@
   .ytp-sb-subscribe, .ytp-sb-unsubscribe,
   .ytSpecButtonShapeNextSizeM,
   .watch-skeleton #secondary-info #top-row #subscribe-button,
-  .watch-skeleton .text-shell,
   .ytGhostCommentsGhostFill,
   .ytp-settings-menu,
   .ytp-popup.ytp-delhi-modern-contextmenu,
@@ -288,8 +286,7 @@
   .ytwTopBannerImageTextIconButtonedLayoutViewModelHost, .ytwAdGridCardTextViewModelHostIsClickableAdComponent, .ytwSquareImageLayoutViewModelHostImage,
   :is(.ytp-ad-player-overlay-layout__player-card-container, .ytp-delhi-modern .ytp-ad-avatar-lockup-card), .ytp-ad-button-vm--size-default,
   .ytp-skip-ad-button,
-  #statement-banner-content.ytd-statement-banner-renderer, #tile-container.ytd-statement-banner-renderer,
-  .ytwTopLandscapeImageLayoutViewModelHostImageHoverOverlayContainer,
+ 
   .ytwCompactLandscapeNoButtonLayoutViewModelHostImageHoverOverlayContainer,
   .ytwTextImageNoButtonLayoutViewModelHostImageHoverOverlayContainer,
   #error-screen.ytd-watch-flexy,
@@ -311,7 +308,12 @@
     border-radius: 0px !important;
   }
 
-  ytd-rich-item-renderer.ytd-rich-item-renderer-highlight-border, ytd-rich-item-renderer[rich-grid-hover-highlight] { outline: none !important; }
+ 
+  .ytdRichItemRendererHighlightBorder {
+    outline: none !important;
+    outline-color: transparent !important;
+  }
+  
   #voice-search-button.ytd-masthead,
   .ytSpecButtonShapeNextMono.ytSpecButtonShapeNextTonal, .ytSpecButtonShapeNextMono.ytSpecButtonShapeNextTonal:hover,
   #description.ytd-watch-metadata,
@@ -444,6 +446,8 @@
       background: transparent !important;
     }
   }
+
+ 
 
   .yt-mealbar-promo-renderer { display: none !important; }
   

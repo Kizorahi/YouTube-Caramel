@@ -185,7 +185,6 @@
   #player, #ytd-player,
   #thumbnail:not(.ytd-video-description-infocards-section-renderer),
   ytd-thumbnail-overlay-bottom-panel-renderer, /* треки надпись в релизах */
-  .yt-badge-shape--thumbnail-badge, /* время видео */
   .ytThumbnailViewModelLarge, /* миниатюры на главной */
   .ytSpecButtonShapeNextSizeS, /* кнопки на миниатюрах, (смотреть позже, плейлисты) */
   .ytCollectionsStackCollectionStack1Large, .ytCollectionsStackCollectionStack2, /* миниатюры плейлиста на главной */
@@ -201,12 +200,12 @@
   ytd-post-renderer[rounded-container], /* новые записи в поиске */
   ytd-thumbnail[size="large"] a.ytd-thumbnail, ytd-thumbnail[size="large"]::before, /* миниатюры на канале */
   #home-page-skeleton .rich-thumbnail, #home-page-skeleton .rich-thumbnail::before, /* миниатюры предзагрузка */
-  .rich-thumbnail.ytd-ghost-grid-renderer, /* миниатюры на главной (подгрузка) */
-  .ytdGhostGridViewModelThumbnail, /* миниатюры предзагрузки обычно вкладки соседние */
+  /*.rich-thumbnail.ytd-ghost-grid-renderer,  миниатюры на главной (подгрузка) */
+  /*.ytdGhostGridViewModelThumbnail,  миниатюры предзагрузки обычно вкладки соседние */
+  .ytdGhostGridRendererRichThumbnail, /* миниатюры на главной (подгрузка) */
+  .ytdGhostCardThumbnail, /* миниатюры на главной (подгрузка) переходы по категориям */
   .ytNotificationMultiActionRendererHost, /* видео скрыто */
   #dismissed.ytd-statement-banner-renderer .ytd-statement-banner-renderer, /* рекомендации будут отбновлены (скрыл рекламу, такой же бордер как и видео) */
-  #home-page-skeleton .text-shell, /* текст предзагрузки, почему нет, там всего 2px */
-  .text-shell.ytd-ghost-grid-renderer, /* текст подгрузки */
   .ytp-ce-video.ytp-ce-large-round, .ytp-modern-videowall-still-image, /* миниатюры в плеере в конце и внизу */
   .ytp-autonav-endscreen-upnext-thumbnail, .ytp-autonav-endscreen-upnext-button.ytp-autonav-endscreen-upnext-button-rounded, /* миниатюра видео в плеере в конце при активном автоплей + кнопки */
   .ytp-ce-playlist.ytp-ce-large-round, /* миниатюры в плеере, плейлист */
@@ -217,7 +216,6 @@
   .ytp-sb-subscribe, .ytp-sb-unsubscribe, /* кнопка подписки и отписки в плеере */
   .ytSpecButtonShapeNextSizeM, /* кнопка подписки СТАРУЮ НЕ НАШЁЛ * -----------------*/
   .watch-skeleton #secondary-info #top-row #subscribe-button, /* предзагрузка кнопки подписки */
-  .watch-skeleton .text-shell, /* предзагрузка текста под видео */
   .ytGhostCommentsGhostFill, /* подзагрука комментов */
   .ytp-settings-menu, /* меню в плеере */
   .ytp-popup.ytp-delhi-modern-contextmenu, /* конеткстное меню в плеере */
@@ -278,8 +276,7 @@
   .ytwTopBannerImageTextIconButtonedLayoutViewModelHost, .ytwAdGridCardTextViewModelHostIsClickableAdComponent, .ytwSquareImageLayoutViewModelHostImage, /* блок рекламы сбоку от плеера + опросы? что-то типо этого + изображение */
   :is(.ytp-ad-player-overlay-layout__player-card-container, .ytp-delhi-modern .ytp-ad-avatar-lockup-card), .ytp-ad-button-vm--size-default, /* блок рекламы в плеере + его кнопка */
   .ytp-skip-ad-button, /* кнопка пропуска рекламы */
-  #statement-banner-content.ytd-statement-banner-renderer, #tile-container.ytd-statement-banner-renderer, /* банер рекламы на главной + изображение внутри */
-  .ytwTopLandscapeImageLayoutViewModelHostImageHoverOverlayContainer, /* миниатюра рекламы на главной */
+  /*#statement-banner-content.ytd-statement-banner-renderer, #tile-container.ytd-statement-banner-renderer,  банер рекламы на главной + изображение внутри */
   .ytwCompactLandscapeNoButtonLayoutViewModelHostImageHoverOverlayContainer, /* реклама в поисковой выдаче */
   .ytwTextImageNoButtonLayoutViewModelHostImageHoverOverlayContainer, /* реклама в поисковой выдаче */
   #error-screen.ytd-watch-flexy, /* Плеер Видео нельзя смотреть в вашей стране */
@@ -301,7 +298,13 @@
     border-radius: 0px !important;
   }
 
-  ytd-rich-item-renderer.ytd-rich-item-renderer-highlight-border, ytd-rich-item-renderer[rich-grid-hover-highlight] { outline: none !important; } /* фон минитюр при наведении тот что красочный на главной только для рекламы */
+  /*ytd-rich-item-renderer.ytd-rich-item-renderer-highlight-border, /* фон минитюр при наведении тот что красочный на главной только для рекламы 
+  ytd-rich-item-renderer[rich-grid-hover-highlight],*/
+  .ytdRichItemRendererHighlightBorder /* реклама на главной */ {
+    outline: none !important;
+    outline-color: transparent !important;
+  }
+  
   #voice-search-button.ytd-masthead, /* кнопка голосового поиска */
   .ytSpecButtonShapeNextMono.ytSpecButtonShapeNextTonal, .ytSpecButtonShapeNextMono.ytSpecButtonShapeNextTonal:hover, /* кнопки под видео. лайки дизы */
   #description.ytd-watch-metadata, /* фон описания */
