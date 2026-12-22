@@ -2,7 +2,7 @@
 @name         YouTube Caramel
 @namespace    ytc_rb
 @author       royalblue
-@version      1.5.1
+@version      1.5.2
 @license      ISC
 @homepageURL https://userstyles.world/style/24582
 @supportURL https://t.me/glass_of_rain_water
@@ -50,8 +50,6 @@
     #home-container-skeleton,
     .ytp-ce-expanding-overlay-background, .yt-ui-ellipsis,
     ytd-masthead.dark .masthead-skeleton-icon,
-    #home-chips,
-    ytd-feed-filter-chip-bar-renderer[frosted-glass-mode="with-chipbar"] #chips-wrapper.ytd-feed-filter-chip-bar-renderer,
     .ytItemSectionRendererStickyHeader,
     ytd-tabbed-page-header[remove-background-color] #tabs-container.ytd-tabbed-page-header
   ) {
@@ -81,6 +79,8 @@
 
   html[dark] :is(
     #masthead,
+    #home-chips,
+    ytd-feed-filter-chip-bar-renderer[frosted-glass-mode="with-chipbar"] #chips-wrapper.ytd-feed-filter-chip-bar-renderer,
     .ytdMiniplayerInfoBarHost,
     .header.ytd-playlist-panel-renderer,
     #guide-content.ytd-app,
@@ -232,7 +232,7 @@
   .ytp-tooltip.ytp-text-detail.ytp-preview, .ytp-delhi-modern .ytp-tooltip-keyboard-shortcut, .ytp-tooltip.ytp-text-detail.ytp-preview .ytp-tooltip-bg,
   #player.skeleton.flexy #player-api.round,
   .ytdMiniplayerComponentContent,
-  .ytp-ce-video.ytp-ce-medium-round,
+  :is(.ytp-videowall-still-round-large, .ytp-videowall-still-round-medium) .ytp-videowall-still-image,
   :is(.reel-video-in-sequence-thumbnail.ytd-shorts, .player-container.ytd-reel-video-renderer),
   .ytp-player-minimized .html5-main-video, .ytp-player-minimized .ytp-miniplayer-scrim,
   .ytShortsSuggestedActionViewModelStaticHostContainer,
@@ -286,7 +286,7 @@
   .ytwTopBannerImageTextIconButtonedLayoutViewModelHost, .ytwAdGridCardTextViewModelHostIsClickableAdComponent, .ytwSquareImageLayoutViewModelHostImage,
   :is(.ytp-ad-player-overlay-layout__player-card-container, .ytp-delhi-modern .ytp-ad-avatar-lockup-card), .ytp-ad-button-vm--size-default,
   .ytp-skip-ad-button,
- 
+  .ytwTopLandscapeImageLayoutViewModelHostImageHoverOverlayContainer, .ytwTopLandscapeImageLayoutViewModelHostImageHoverOverlayContainerOverlayIcon,
   .ytwCompactLandscapeNoButtonLayoutViewModelHostImageHoverOverlayContainer,
   .ytwTextImageNoButtonLayoutViewModelHostImageHoverOverlayContainer,
   #error-screen.ytd-watch-flexy,
@@ -447,6 +447,7 @@
     }
   }
 
+  #interaction-layers.ytd-guide-entry-renderer::before { border-radius: 0px !important; }
  
 
   .yt-mealbar-promo-renderer { display: none !important; }

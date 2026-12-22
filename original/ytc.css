@@ -40,8 +40,6 @@
     #home-container-skeleton, /* фон предзагрузки */
     .ytp-ce-expanding-overlay-background, .yt-ui-ellipsis, /* при наведении на канал в плеере */
     ytd-masthead.dark .masthead-skeleton-icon, /* предзагрузка иконок в шапке */
-    #home-chips,
-    ytd-feed-filter-chip-bar-renderer[frosted-glass-mode="with-chipbar"] #chips-wrapper.ytd-feed-filter-chip-bar-renderer,
     .ytItemSectionRendererStickyHeader, /* категории в плейлиста лайков после скролла */
     ytd-tabbed-page-header[remove-background-color] #tabs-container.ytd-tabbed-page-header /* категории на канале */
   ) {
@@ -71,6 +69,8 @@
 
   html[dark] :is(
     #masthead,
+    #home-chips,
+    ytd-feed-filter-chip-bar-renderer[frosted-glass-mode="with-chipbar"] #chips-wrapper.ytd-feed-filter-chip-bar-renderer,
     .ytdMiniplayerInfoBarHost, /* миниплеер */
     .header.ytd-playlist-panel-renderer, /* Шапка плейлистов */
     #guide-content.ytd-app, /* Цвет бокового меню */
@@ -222,7 +222,7 @@
   .ytp-tooltip.ytp-text-detail.ytp-preview, .ytp-delhi-modern .ytp-tooltip-keyboard-shortcut, .ytp-tooltip.ytp-text-detail.ytp-preview .ytp-tooltip-bg, /* далее в плеере */
   #player.skeleton.flexy #player-api.round, /* предзагрузка плеера */
   .ytdMiniplayerComponentContent, /* миниплеер */
-  .ytp-ce-video.ytp-ce-medium-round, /* миниатюры видео в миниплеере */
+  :is(.ytp-videowall-still-round-large, .ytp-videowall-still-round-medium) .ytp-videowall-still-image, /* миниатюры видео в миниплеере */
   :is(.reel-video-in-sequence-thumbnail.ytd-shorts, .player-container.ytd-reel-video-renderer), /* плеер шортсов */
   .ytp-player-minimized .html5-main-video, .ytp-player-minimized .ytp-miniplayer-scrim, /* при наведении */
   .ytShortsSuggestedActionViewModelStaticHostContainer, /* поиск в шортсах */
@@ -276,7 +276,7 @@
   .ytwTopBannerImageTextIconButtonedLayoutViewModelHost, .ytwAdGridCardTextViewModelHostIsClickableAdComponent, .ytwSquareImageLayoutViewModelHostImage, /* блок рекламы сбоку от плеера + опросы? что-то типо этого + изображение */
   :is(.ytp-ad-player-overlay-layout__player-card-container, .ytp-delhi-modern .ytp-ad-avatar-lockup-card), .ytp-ad-button-vm--size-default, /* блок рекламы в плеере + его кнопка */
   .ytp-skip-ad-button, /* кнопка пропуска рекламы */
-  /*#statement-banner-content.ytd-statement-banner-renderer, #tile-container.ytd-statement-banner-renderer,  банер рекламы на главной + изображение внутри */
+  .ytwTopLandscapeImageLayoutViewModelHostImageHoverOverlayContainer, .ytwTopLandscapeImageLayoutViewModelHostImageHoverOverlayContainerOverlayIcon, /* банер рекламы на главной + окнока 22 dec */
   .ytwCompactLandscapeNoButtonLayoutViewModelHostImageHoverOverlayContainer, /* реклама в поисковой выдаче */
   .ytwTextImageNoButtonLayoutViewModelHostImageHoverOverlayContainer, /* реклама в поисковой выдаче */
   #error-screen.ytd-watch-flexy, /* Плеер Видео нельзя смотреть в вашей стране */
@@ -438,6 +438,7 @@
     }
   }
 
+  #interaction-layers.ytd-guide-entry-renderer::before { border-radius: 0px !important; }
   /* #guide-renderer {  боковое меню ####################### ПО ВСЕЙ ВИДИМОСТИ БЫЛ ОТКАТ. ОТКАТЫВАЮ.
     #items.ytd-guide-section-renderer {
       display: grid !important;
