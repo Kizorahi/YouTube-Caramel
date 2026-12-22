@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         Youtube Caramel Mobile
 @namespace    ytc_rb
-@version      1.1.5
+@version      1.1.6
 @author       royalblue
 @license      ISC
 @homepageURL  https://userstyles.world/style/24650
@@ -51,12 +51,16 @@
   ytm-select,
   .ytmDrawerLayoutContainerDrawerLayout,
   ytm-promo,
-  .watch-below-the-player::before, .watch-below-the-player::after {
+  .YtmChipCloudRendererHost.chip-bar,
+  .ytInputComposerButtonViewModelTransparent .ytInputComposerButtonViewModelContent,
+  .ytSpecButtonShapeNextRaised.ytSpecButtonShapeNextOutline {
     background: var(--ytc-accent-background) !important;
   }
   
   .player-cinematics,
-  .YtmChannelListSubMenuRendererHost {
+  .watch-below-the-player::before, .watch-below-the-player::after,
+  .YtmChannelListSubMenuRendererHost,
+  .engagement-panel-content-wrapper.seamless-header, .expandable-video-description-body-main.color-sampled-description-body-v2 {
     background: var(--ytc-background) !important;
   }
   
@@ -151,7 +155,8 @@
   .ytContentPreviewImageViewModelLargeRoundedImage,
   .ytCardViewModelCardViewModelInner,
   .ytVideoAttributeViewModelContainerCard,
-  .ytBadgeShapeThumbnailBadge {
+  .ytBadgeShapeThumbnailBadge,
+  .ytInputComposerButtonViewModelContent {
     border-radius: 0px !important;
   }
 
